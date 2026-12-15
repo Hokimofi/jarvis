@@ -73,9 +73,17 @@ try {
     return (Status)
   }
 
-  (ByName "Áudio" ([Windows.Automation.ControlType]::Button)).GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
-  Start-Sleep -Seconds 2
-  Check "aba Áudio abre com a caixa de comando" ($null -ne (ByName "Comando de áudio" ([Windows.Automation.ControlType]::Edit)))
+  # O primeiro clique automatizado logo após a janela abrir às vezes se perde: repete até a aba aparecer.
+  $abriu = $false
+  for ($vez = 0; $vez -lt 4 -and -not $abriu; $vez++) {
+    (ByName "Áudio" ([Windows.Automation.ControlType]::Button)).GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
+    for ($k = 0; $k -lt 12 -and -not $abriu; $k++) {
+      Start-Sleep -Milliseconds 250; $script:root = $P::FromHandle($win)
+      $abriu = $null -ne $root.FindFirst($T, (New-Object Windows.Automation.PropertyCondition($P::NameProperty, "Comando de áudio")))
+    }
+  }
+  Start-Sleep -Seconds 1
+  Check "aba Áudio abre com a caixa de comando" $abriu
   $volLabel = TextLike "Volume geral (*%)"
   $micLabel = TextLike "Volume do microfone (*%)"
   Check "aba mostra volume geral e do microfone reais" ($volLabel -and $micLabel) "($volLabel / $micLabel)"
