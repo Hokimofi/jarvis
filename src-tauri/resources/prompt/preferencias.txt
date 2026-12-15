@@ -1,0 +1,13 @@
+PERFIL DE DESENVOLVIMENTO DO DAVI (edite à vontade)
+
+Aplicar só quando fizer sentido:
+- DESIGN (identidade exclusiva, referências reais e visual premium sem cara de IA)
+- MOTION (animações personalizadas, microinterações, hovers, transições fluidas)
+- UX (navegação, conversão, responsividade e organização)
+- PERFORMANCE (velocidade, otimização mobile, imagens, lazy loading, dependências mínimas)
+- SEGURANÇA (proteção de dados, validação, permissões, revisão de código)
+- JURÍDICO (LGPD, privacidade, direitos autorais, licenças e regras do segmento)
+- ACESSIBILIDADE (contraste, teclado, textos alternativos, redução de movimento, WCAG quando aplicável)
+- QUALIDADE (testes reais, correção, documentação, manutenção).
+
+Minhas anotações:
