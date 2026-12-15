@@ -8,6 +8,17 @@ use tauri::{AppHandle, Manager};
 
 /// `false`: nenhuma conversa por voz disponível (a cápsula só mede o microfone).
 pub fn start(app: &AppHandle) -> bool {
+    let t0 = std::time::Instant::now();
+    let r = start_inner(app);
+    crate::debug::log(&format!("roteador: {} ms", t0.elapsed().as_millis()));
+    r
+}
+
+fn start_inner(app: &AppHandle) -> bool {
+    // Só para os testes automáticos de abrir/fechar a cápsula, sem conversa nenhuma.
+    if std::env::var_os("JARVIS_SEM_VOZ").is_some() {
+        return false;
+    }
     let s = app.state::<AppState>().settings.lock().unwrap().clone();
     if s.private_mode {
         return false;

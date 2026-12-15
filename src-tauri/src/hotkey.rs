@@ -37,6 +37,11 @@ fn on_press(app: &AppHandle) {
     } else if !was_active {
         capsule::activate(app);
     }
+    // Abrir a conversa leva uns 400 ms nesta mesma thread e a soltura espera na fila: o tempo de
+    // "segurar" só conta a partir de agora, senão todo toque rápido parecia push-to-talk e fechava a escuta.
+    if let Some(p) = state.press.lock().unwrap().as_mut() {
+        p.0 = Instant::now();
+    }
 }
 
 fn on_release(app: &AppHandle) {

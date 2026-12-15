@@ -65,6 +65,8 @@ function SetCfg([bool]$privado) {
 }
 
 Get-Process jarvis -ErrorAction SilentlyContinue | Stop-Process -Force
+# Este teste mede abrir/fechar e o microfone da cápsula; sem conversa por voz (que ouviria o ambiente).
+$env:JARVIS_SEM_VOZ = "1"
 $note = Start-Process notepad -PassThru
 try {
   # ---------- Execução normal ----------
